@@ -141,61 +141,105 @@ export function createLogo3D(container, options = {}) {
 
   // 5. Interaction Tracking
   const targetMouse = new THREE.Vector2(0.5, 0.5)
-  if (interactive) {
-    container.addEventListener('mousemove', e => {
-      const rect = container.getBoundingClientRect()
-      // Map mouse position natively inside container
-      const mx = (e.clientX - rect.left) / rect.width
-      const my = 1.0 - (e.clientY - rect.top) / rect.height
-      targetMouse.set(mx, my)
-    })
-
-    window.addEventListener('scroll', () => {
-      uniforms.u_scroll.value = window.scrollY
-    })
+  const onMouseMove = e => {
+    const rect = container.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return
+    const mx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+    const my = Math.max(0, Math.min(1, 1.0 - (e.clientY - rect.top) / rect.height))
+    targetMouse.set(mx, my)
   }
-
-  // Handle Resize
-  window.addEventListener('resize', () => {
+  const onScroll = () => {
+    uniforms.u_scroll.value = window.scrollY
+  }
+  const onResize = () => {
     const cw = container.clientWidth
     const ch = container.clientHeight
     renderer.setSize(cw, ch)
     uniforms.u_resolution.value.set(cw, ch)
-  })
+  }
+  if (interactive) {
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
 
-  // 6. Animation Loop & Performance Optimization (Intersection Observer)
+  // Handle Resize
+  window.addEventListener('resize', onResize)
+
+  // 6. Animation Loop & Performance Optimization (Intersection Observer + Reduced Motion)
   const clock = new THREE.Clock()
+  const reduceMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
   let isVisible = true
+  let contextLost = false
   let animationFrameId = null
 
-  // Stop rendering when the canvas is off-screen to save battery/CPU (MNC Standard)
+  function renderFrame() {
+    uniforms.u_mouse.value.lerp(targetMouse, 0.05)
+    uniforms.u_time.value = reduceMotionQuery?.matches ? 0 : clock.getElapsedTime()
+    renderer.render(scene, camera)
+  }
+
+  function startLoop() {
+    if (animationFrameId !== null || !isVisible || contextLost || reduceMotionQuery?.matches) {
+      return
+    }
+    animationFrameId = requestAnimationFrame(animate)
+  }
+
+  function stopLoop() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId)
+      animationFrameId = null
+    }
+  }
+
+  // Stop scheduling RAF completely when the canvas is off-screen
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         isVisible = entry.isIntersecting
+        if (isVisible) startLoop()
+        else stopLoop()
       })
     },
     { threshold: 0 }
   )
   observer.observe(renderer.domElement)
 
-  function animate() {
-    animationFrameId = requestAnimationFrame(animate)
+  const onContextLost = e => {
+    e.preventDefault()
+    contextLost = true
+    stopLoop()
+  }
+  const onContextRestored = () => {
+    contextLost = false
+    renderFrame()
+    startLoop()
+  }
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost)
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored)
 
-    if (isVisible) {
-      // Smoothly interpolate mouse for fluid drag effect (stiffness factor)
-      uniforms.u_mouse.value.lerp(targetMouse, 0.05)
-      uniforms.u_time.value = clock.getElapsedTime()
-      renderer.render(scene, camera)
-    }
+  function animate() {
+    animationFrameId = null
+    if (!isVisible || contextLost || reduceMotionQuery?.matches) return
+    renderFrame()
+    animationFrameId = requestAnimationFrame(animate)
   }
 
-  animate()
+  renderFrame()
+  startLoop()
 
-  // Return teardown function if needed
+  // Return teardown function
   return () => {
-    cancelAnimationFrame(animationFrameId)
+    stopLoop()
+    renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
+    renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)
+    if (interactive) {
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('scroll', onScroll)
+    }
+    window.removeEventListener('resize', onResize)
     observer.disconnect()
+    renderer.domElement.remove()
     renderer.dispose()
     geometry.dispose()
     material.dispose()

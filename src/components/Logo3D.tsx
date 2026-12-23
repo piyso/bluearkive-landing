@@ -24,6 +24,7 @@ export function Logo3D() {
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       style={{
         position: 'absolute',
         top: '50%',
@@ -32,7 +33,7 @@ export function Logo3D() {
         width: '500px',
         height: '500px',
         zIndex: 0,
-        pointerEvents: 'none', // allow clicks to pass through if needed, though interactive: true requires events
+        pointerEvents: 'none',
       }}
       className="logo-3d-container"
     />

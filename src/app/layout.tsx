@@ -1,44 +1,33 @@
 import type { Metadata } from 'next'
-import { Poppins, Source_Serif_4 } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
-import { SmoothScroll } from '@/components/SmoothScroll'
 
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-poppins',
+const sans = localFont({
+  src: './fonts/instrument-sans.woff2',
+  weight: '400 700',
+  variable: '--font-instrument',
   display: 'swap',
 })
 
-const sourceSerif4 = Source_Serif_4({
-  weight: ['400', '500'],
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-source-serif',
+const serif = localFont({
+  src: './fonts/instrument-serif-italic.woff2',
+  style: 'italic',
+  weight: '400',
+  variable: '--font-italic',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: 'BlueArkive — Private AI meeting notes',
   description:
-    'Private AI meeting notes that run on your own computer. No bot joins the call. Meeting memory powered by PiyAPI. Free forever.',
+    'Turn conversations into searchable notes, decisions and next steps on your Mac. Local meetings are free and no bot joins the call.',
+  icons: { icon: '/boat.svg' },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${poppins.variable} ${sourceSerif4.variable}`}
-    >
-      <body suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   )
 }

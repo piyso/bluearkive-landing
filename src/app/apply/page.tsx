@@ -1,49 +1,27 @@
-import { MembershipApplication } from '@/components/MembershipApplication'
-import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
+import { Brand } from '@/components/Brand'
+import { MembershipApplication } from '@/components/MembershipApplication'
+import s from './apply.module.css'
 
-export default function ApplyPage() {
+export const metadata = { title: 'Request access — BlueArkive' }
+
+export default async function ApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>
+}) {
+  const demo = (await searchParams).type === 'demo'
   return (
-    <main>
-      {/* ═══ VIDEO BACKGROUND ═══ */}
-      <video className="video-bg" autoPlay muted loop playsInline>
-        <source
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"
-          type="video/mp4"
-        />
-      </video>
-      <div className="video-overlay" />
-
-      {/* ═══ MINIMAL NAV ═══ */}
-      <nav className="hero-nav scrolled" id="main-nav">
-        <Link href="/" className="nav-logo">
-          <Image src="/logo.svg" alt="BlueArkive Logo" width={32} height={32} />
-          BlueArkive
+    <main className={s.page}>
+      <nav>
+        <Brand />
+        <Link className="text-link" href="/">
+          <ArrowLeft size={17} /> Back home
         </Link>
-        <div className="nav-links">
-          <Link
-            href="/"
-            className="btn-secondary liquid-glass"
-            style={{ padding: '0.5rem 1.5rem', fontSize: '0.8125rem' }}
-          >
-            Return to Core
-          </Link>
-        </div>
       </nav>
-
-      {/* ═══ CONTENT ═══ */}
-      <div
-        className="content-layer"
-        style={{
-          padding: '8rem 2rem 4rem',
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <MembershipApplication />
+      <div className={s.body}>
+        <MembershipApplication key={String(demo)} initialForm={demo ? 'demo' : 'access'} />
       </div>
     </main>
   )

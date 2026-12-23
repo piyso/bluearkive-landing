@@ -1,0 +1,81 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene[data-ready='false'] {
+  opacity: 0;
+}
+
+.poster,
+.target {
+  /* Keep the fallback and hit area aligned with the camera's width limits. */
+  --frame: min(100cqh, 100cqw / 1.04);
+}
+
+.stage[data-view='spread'] :is(.poster, .target) {
+  --frame: min(100cqh, 100cqw / 1.43);
+}
+
+.poster {
+  background: url('/book/cover.webp') center / auto var(--frame) no-repeat;
+}
+
+.stage[data-view='spread'] .poster {
+  background-image: url('/book/spread.webp');
+}
+
+.stage[data-view='detail'] .poster {
+  background: url('/book/detail.webp') center / cover no-repeat;
+}
+
+.target {
+  position: absolute;
+  inset: -9.2% 0 0;
+  margin: auto;
+  width: calc(0.76 * var(--frame));
+  height: calc(0.82 * var(--frame));
+  border-radius: 5%;
+  clip-path: polygon(10% 11%, 98% 0, 90% 92%, 0 100%);
+}
+
+.target:focus-visible {
+  clip-path: none;
+}
+
+.stage[data-view='spread'] .target {
+  inset: -4.4% 0 0;
+  width: calc(1.19 * var(--frame));
+  height: calc(0.8 * var(--frame));
+  clip-path: none;
+}
+
+.stage[data-view='detail'] .target {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  border-radius: 0;
+  outline-offset: -8px;
+}
+
+.description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

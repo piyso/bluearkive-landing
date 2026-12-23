@@ -1,0 +1,152 @@
+.page {
+  min-height: 100svh;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #01112460, transparent),
+    url('/paper-boat.webp') center / cover;
+}
+.page nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--width);
+  margin: 25px auto 0;
+}
+.body {
+  width: var(--width);
+  margin: auto;
+  padding-block: 36px;
+}
+.form {
+  background: #04172be0;
+  backdrop-filter: blur(25px);
+  padding: clamp(24px, 3vw, 46px);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  width: min(100%, 520px);
+  box-shadow: 0 24px 55px #010c1e40;
+}
+.switcher {
+  display: flex;
+  padding: 4px;
+  border-radius: 50px;
+  background: #abcdf51a;
+}
+.switcher button {
+  padding: 11px;
+  width: 50%;
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.switcher button[aria-pressed='true'] {
+  background: #c9dfff;
+  color: #04152c;
+}
+.form h1 {
+  margin: 24px 0 12px;
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.09;
+  font-weight: 500;
+}
+.form em {
+  font: italic 400 1.14em/1 var(--font-serif);
+  color: var(--mist);
+  letter-spacing: -0.016em;
+}
+.form p {
+  color: #c0d3e9;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+.form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  margin: 23px 0 14px;
+  border: 0;
+}
+.form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.form label span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.form input,
+.form select,
+.form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: #02203e88;
+  border: 1px solid #cfe6ff55;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 10px 12px;
+  min-height: 44px;
+  resize: vertical;
+}
+.form option {
+  background: #0b223b;
+}
+.form fieldset button {
+  margin-top: 3px;
+  min-height: 50px;
+}
+.privacy {
+  display: block;
+  width: fit-content;
+  margin: auto;
+  font-size: 0.84rem;
+  padding-block: 6px;
+  color: var(--muted);
+}
+.privacy:hover,
+.error a {
+  text-decoration: underline;
+}
+.form p.error {
+  color: #ffc9be;
+}
+.confirmation {
+  padding-block: 50px;
+  text-align: center;
+}
+.confirmation p {
+  margin-bottom: 20px;
+}
+@media (max-width: 960px) {
+  .form {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 550px) {
+  .page nav {
+    margin-top: 14px;
+  }
+  .page nav a:last-child {
+    font-size: 0.88rem;
+    gap: 6px;
+  }
+  .body {
+    padding-block: 20px;
+  }
+  .form {
+    padding: 22px 18px;
+  }
+  .switcher button {
+    font-size: 0.84rem;
+  }
+}

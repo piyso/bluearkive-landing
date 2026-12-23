@@ -1,0 +1,110 @@
+.privacy,
+.answers {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 7vw;
+}
+.privacy,
+.questions {
+  padding-block: 4vh;
+}
+.privacy p,
+.answers p {
+  margin-top: 1.15em;
+  font-size: clamp(16px, 1.32vw, 24px);
+  letter-spacing: -0.018em;
+  line-height: 1.54;
+  color: #3b5269;
+  max-width: 36em;
+}
+.privacy a,
+.answers a {
+  margin-top: 1em;
+}
+.privacy figure {
+  rotate: 1.8deg;
+  background: #fffef7;
+  padding: 1vw;
+  border: 1px solid #24313c20;
+  box-shadow: 0 18px 42px -22px #1e2e4880;
+}
+.privacy img {
+  display: block;
+  width: 100%;
+  height: min(48vh, 34vw);
+  object-fit: cover;
+}
+.privacy figcaption {
+  padding-top: 0.85em;
+  font: italic 400 clamp(17px, 1.6vw, 26px)/1 var(--font-serif);
+  color: #425e70;
+}
+.answers {
+  align-items: start;
+  grid-template-columns: 0.77fr 1.23fr;
+}
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  list-style: none;
+  font-size: clamp(16px, 1.45vw, 23px);
+  font-weight: 520;
+  letter-spacing: -0.028em;
+  padding-block: min(2.4vh, 1.3em);
+}
+.answers summary::-webkit-details-marker {
+  display: none;
+}
+.answers svg {
+  flex-shrink: 0;
+}
+.answers details {
+  border-bottom: 1px solid var(--hairline);
+}
+.answers details[open] svg {
+  rotate: 45deg;
+}
+.answers p {
+  font-size: clamp(15px, 1.18vw, 20px);
+  margin: 0 0 1em;
+}
+.end {
+  margin-top: 8vh;
+  display: flex;
+  align-items: center;
+  gap: 1.9vw;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+  color: #375570;
+}
+.end a:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  background: #143e6b;
+  color: white;
+  padding: 0.85em 1.3em;
+  border-radius: 4em;
+}
+.end span {
+  margin-left: auto;
+}
+.end a:hover {
+  text-decoration: underline;
+}
+@media (max-aspect-ratio: 1/1) {
+  .privacy,
+  .answers {
+    grid-template-columns: 1fr;
+    gap: 3vh;
+  }
+  .privacy img {
+    height: 25vh;
+  }
+  .end {
+    margin-top: 4vh;
+  }
+}

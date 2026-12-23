@@ -1,0 +1,413 @@
+:global(html):has(.story) {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+.story {
+  display: grid;
+  background: #102619;
+  --gutter: 5.4vw;
+  color: #fcfcf9;
+}
+.stops,
+.preview {
+  grid-area: 1 / 1;
+}
+.stops {
+  pointer-events: none;
+}
+.stops > div {
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.preview {
+  --focus: 0;
+  --home: 1;
+  --copy: 1;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.forest {
+  position: absolute;
+  inset: -1%;
+  background:
+    linear-gradient(to bottom, #01140880, transparent 21%, transparent 80%, #00150773),
+    linear-gradient(90deg, #00110d2e, transparent 58%),
+    url('/book/emerald.webp') center center/cover no-repeat;
+  filter: blur(calc(5px * var(--focus))) brightness(calc(1 - 0.36 * var(--focus)));
+  scale: calc(1 + 0.065 * var(--focus));
+}
+.object,
+.hero {
+  position: absolute;
+  inset: 0;
+}
+.object {
+  transform: translate(calc(16.4vw * var(--home)), calc(5vh * var(--home)))
+    scale(calc(1 - 0.13 * var(--home)));
+}
+.hero {
+  pointer-events: none;
+  opacity: var(--copy);
+}
+.hero a {
+  pointer-events: auto;
+}
+.hero[inert] a {
+  pointer-events: none;
+}
+.header,
+.header nav,
+.access,
+.brand,
+.cta,
+.controls button,
+.tools,
+.runningHead,
+.folio,
+.folio button,
+.folio span {
+  display: flex;
+  align-items: center;
+}
+.header {
+  position: absolute;
+  top: clamp(22px, 4.1vh, 64px);
+  left: 4.8vw;
+  right: 3.4vw;
+  justify-content: space-between;
+  gap: 1.8vw;
+  font-weight: 550;
+  font-size: clamp(15px, 1.28vw, 23px);
+  letter-spacing: -0.024em;
+  text-shadow: 0 1px 10px #00180699;
+}
+.brand {
+  width: fit-content;
+  gap: 0.38em;
+  font-size: clamp(23px, 2.08vw, 39px);
+  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -0.052em;
+}
+.brand img {
+  height: 1.5em;
+  width: 1.5em;
+  border-radius: 25%;
+}
+.header nav {
+  gap: clamp(26px, 4vw, 80px);
+}
+.header nav a {
+  padding-block: 0.6em;
+  position: relative;
+}
+.header nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.25em;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.28s ease;
+}
+.header nav a:hover::after {
+  scale: 1;
+}
+.access {
+  gap: 0.45em;
+  padding: 0.54em 1.03em;
+  background: #09181125;
+  border: 1px solid #fff9;
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  transition: background 0.25s;
+}
+.access:hover {
+  background: #1029188f;
+}
+.access svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.intro {
+  position: absolute;
+  top: 51.7%;
+  left: 6.1vw;
+  translate: calc(-3vw * (1 - var(--copy))) -50%;
+}
+.intro h1 {
+  font-weight: 480;
+  font-size: min(5.67vw, 10.7vh);
+  line-height: 0.965;
+  letter-spacing: -0.055em;
+  text-shadow: 0 3px 30px #021a121e;
+}
+.intro em {
+  font: italic 400 1.19em/0.77 var(--font-serif);
+  letter-spacing: -0.024em;
+}
+.intro p {
+  margin-top: min(2.2vw, 4vh);
+  font-size: min(2.05vw, 3.6vh);
+  font-weight: 450;
+  letter-spacing: -0.027em;
+  line-height: 1.23;
+  text-shadow: 0 1px 8px #00160a;
+}
+.cta {
+  justify-content: center;
+  width: fit-content;
+  margin-top: min(2.55vw, 5vh);
+  gap: 0.68em;
+  font-size: min(2.06vw, 3.75vh);
+  color: #121911;
+  letter-spacing: -0.04em;
+  font-weight: 590;
+  padding: 0.83em 1.44em;
+  line-height: 1;
+  background: #fffdf7;
+  border-radius: 100px;
+  box-shadow: 0 4px 20px #00100638;
+  transition:
+    translate 0.28s,
+    background 0.28s;
+}
+.cta svg {
+  width: 1.22em;
+  height: 1.22em;
+  transition: translate 0.25s;
+}
+.cta:hover {
+  translate: 0 -3px;
+  background: white;
+}
+.cta:hover svg {
+  translate: 0.19em;
+}
+.controls {
+  position: absolute;
+  inset: auto 4.5vw 3.3vh;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #001309;
+}
+.controls button {
+  gap: 0.53em;
+  justify-content: center;
+  font-size: clamp(13px, 1vw, 17px);
+  color: #fff;
+  font-weight: 500;
+  text-shadow: inherit;
+  min-height: 38px;
+  pointer-events: auto;
+  opacity: 0.85;
+}
+.controls button:hover {
+  opacity: 1;
+}
+.controls[inert] {
+  visibility: hidden;
+}
+.tools {
+  margin-left: auto;
+}
+.tools button {
+  width: 38px;
+}
+.scroll {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 0;
+}
+.deck,
+.sheet,
+.deck > svg {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+}
+.deck {
+  isolation: isolate;
+  pointer-events: none;
+}
+.deck > svg {
+  z-index: 100;
+  pointer-events: none;
+  filter: drop-shadow(-7px 3px 12px #37271022);
+}
+.sheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    linear-gradient(90deg, #4b39251c, transparent 2%, transparent 98%, #4b392508),
+    radial-gradient(#44371614 0.7px, transparent 0.95px) 0 0 / 17px 17px,
+    #faf8ee;
+  color: #142a43;
+  --hairline: #193d5e36;
+  --muted: #41566c;
+  --mist: #163a61;
+}
+.sheet:not([inert]) {
+  pointer-events: auto;
+}
+.sheet :focus-visible {
+  outline-color: #1764b7;
+}
+.sheet ::selection {
+  background: #bddbf3;
+  color: #11243a;
+}
+.runningHead,
+.folio {
+  justify-content: space-between;
+  margin-inline: var(--gutter);
+  padding-block: clamp(10px, 2.1vh, 30px);
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 530;
+  color: #26486b;
+}
+.runningHead {
+  border-bottom: 1px solid var(--hairline);
+}
+.runningHead .brand {
+  font-size: clamp(19px, 1.5vw, 29px);
+}
+.runningHead > span,
+.folio > span {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+}
+.runningHead > span {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.82em;
+}
+.runningHead button,
+.folio button {
+  min-height: 34px;
+  gap: 10px;
+}
+.folio {
+  border-top: 1px solid var(--hairline);
+}
+.folio span {
+  font-variant-numeric: tabular-nums;
+  gap: 0.8em;
+}
+.folio i {
+  width: 3.4em;
+  height: 1px;
+  background: #46658180;
+}
+.runningHead button:hover,
+.folio button:hover {
+  color: #1672c1;
+}
+.body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+}
+.body > * {
+  margin: auto;
+  width: min(86vw, 1350px);
+}
+.body h2 {
+  font-size: clamp(42px, min(4.85vw, 8.2vh), 96px);
+  line-height: 1.03;
+  letter-spacing: -0.054em;
+  font-weight: 500;
+}
+.body h2 em {
+  font: italic 400 1.12em/1 var(--font-serif);
+  color: #1c5384;
+  letter-spacing: -0.025em;
+}
+.body :global(.kicker) {
+  display: none;
+}
+.body :global(.text-link) {
+  color: #154c7e;
+}
+@media (min-aspect-ratio: 21/10) {
+  .object {
+    transform: translate(calc(15vw * var(--home)), calc(4vh * var(--home)))
+      scale(calc(1 - 0.1 * var(--home)));
+  }
+}
+@media (max-aspect-ratio: 7/5) {
+  .object {
+    transform: translate(calc(18vw * var(--home)), calc(4vh * var(--home)))
+      scale(calc(1 - 0.23 * var(--home)));
+  }
+}
+/* A narrow desktop preview pane can still show the whole composition. */
+@media (max-aspect-ratio: 1/1) {
+  .header {
+    left: 6vw;
+    right: 6vw;
+    top: 3.5vh;
+    font-size: clamp(12px, 2.9vw, 17px);
+  }
+  .header nav {
+    position: absolute;
+    top: calc(100% + 1.4vh);
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .header .brand {
+    font-size: clamp(17px, 4.5vw, 26px);
+  }
+  .intro {
+    top: 28%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .intro h1 {
+    font-size: min(10vw, 7vh);
+  }
+  .intro p {
+    font-size: min(4vw, 2.25vh);
+    margin-top: 1.7vh;
+  }
+  .cta {
+    font-size: min(4vw, 2.1vh);
+    margin: 2.1vh auto 0;
+  }
+  .object {
+    transform: translateY(calc(20vh * var(--home))) scale(calc(1 - 0.33 * var(--home)));
+  }
+  .forest {
+    background-position: 57% center;
+  }
+  .hero {
+    background: linear-gradient(#00100894, #001c1288 35%, transparent 53%);
+  }
+  .scroll {
+    left: 0;
+    translate: 0;
+  }
+  .controls > button:first-child:not(.scroll) {
+    display: none;
+  }
+  .runningHead > span,
+  .folio > span {
+    display: none;
+  }
+}

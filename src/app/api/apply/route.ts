@@ -15,7 +15,9 @@ import { NextResponse } from 'next/server'
  * instead of being shown a confirmation for something nobody will read.
  */
 
-const CONTACT_EMAIL = 'bluearkive@outlook.com'
+const CONTACT_EMAIL = process.env.INTAKE_TO_EMAIL || 'bluearkive@outlook.com'
+const RESEND_FROM_EMAIL =
+  process.env.RESEND_FROM_EMAIL || 'BlueArkive Intake <intake@bluearkive.com>'
 
 const MAX_BODY_CHARS = 16_000
 const MAX_LENGTH = {
@@ -150,7 +152,7 @@ async function sendViaResend(data: IntakeData): Promise<boolean> {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'BlueArkive Intake <onboarding@resend.dev>',
+        from: RESEND_FROM_EMAIL,
         to: [CONTACT_EMAIL],
         reply_to: data.email,
         subject: `[Intake] New ${data.type === 'access' ? 'Access Request' : 'Demo Request'} from ${data.fullName}`,
